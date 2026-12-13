@@ -3,6 +3,12 @@
 
 Input: path to queue JSON
 Output: short.mp4 in cwd
+
+Template notes:
+- Navy background (#0B1220)
+- Up to 3 beats, ~5s each
+- Word-safe wrap (no mid-word cuts)
+- Newlines passed to drawtext as \\n (not literal newlines)
 """
 from __future__ import annotations
 
@@ -14,12 +20,27 @@ from pathlib import Path
 
 
 def escape_drawtext(s: str) -> str:
+    """Escape for ffmpeg drawtext text= value inside single quotes."""
     return (
         s.replace("\\", "\\\\")
         .replace(":", "\\:")
         .replace("'", "\\'")
         .replace("%", "\\%")
+        # drawtext expects the two chars \n for a line break, not a real newline
+        .replace("\n", "\\n")
     )
+
+
+def wrap_beat(text: str, width: int = 26, max_lines: int = 4) -> str:
+    """Word-aware wrap. Never splits a word mid-character."""
+    text = " ".join(text.split())  # normalize whitespace
+    lines = textwrap.wrap(
+        text,
+        width=width,
+        break_long_words=False,
+        break_on_hyphens=False,
+    )[:max_lines]
+    return "\n".join(lines) if lines else text
 
 
 def main() -> int:
@@ -37,12 +58,9 @@ def main() -> int:
     while len(beats) < 3:
         beats.append(beats[-1])
 
-    wrapped = []
-    for b in beats:
-        wrapped.append("\n".join(textwrap.wrap(b, width=28)[:4]) or b)
+    wrapped = [wrap_beat(b) for b in beats]
 
-    # Background + three timed text overlays
-    # 0-5s, 5-10s, 10-15s
+    # Background + three timed text overlays (0-5, 5-10, 10-15)
     filters = []
     for i, text in enumerate(wrapped):
         start = i * 5
@@ -50,17 +68,17 @@ def main() -> int:
         t = escape_drawtext(text)
         filters.append(
             f"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:"
-            f"text='{t}':fontcolor=white:fontsize=54:line_spacing=12:"
+            f"text='{t}':fontcolor=white:fontsize=52:line_spacing=16:"
             f"x=(w-text_w)/2:y=(h-text_h)/2:"
             f"enable='between(t,{start},{end})':"
-            f"box=1:boxcolor=black@0.45:boxborderw=24"
+            f"box=1:boxcolor=black@0.55:boxborderw=28"
         )
 
     # subtle footer
     filters.append(
         "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:"
-        "text='c_kapsalis_tech':fontcolor=white@0.7:fontsize=28:"
-        "x=(w-text_w)/2:y=h-120"
+        "text='c_kapsalis_tech':fontcolor=white@0.65:fontsize=26:"
+        "x=(w-text_w)/2:y=h-110"
     )
 
     vf = ",".join(filters)
