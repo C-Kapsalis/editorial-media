@@ -1,6 +1,7 @@
 {
   "id": "2026-12-13-inference-vs-control-plane",
   "title": "Inference engine vs control plane",
+  "layer": "Serving",
   "lines": [
     "Inference engine and Kubernetes control plane are not the same layer.",
     "Mixing them is how serving paths get rebuilt later.",

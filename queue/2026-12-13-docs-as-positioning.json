@@ -1,6 +1,7 @@
 {
   "id": "2026-12-13-docs-as-positioning",
   "title": "Docs are positioning",
+  "layer": "Positioning",
   "lines": [
     "If the docs cannot say where a project sits,",
     "the positioning is unfinished.",

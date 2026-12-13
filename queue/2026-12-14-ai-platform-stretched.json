@@ -1,6 +1,7 @@
 {
   "id": "2026-12-14-ai-platform-stretched",
   "title": "When AI platform means everything",
+  "layer": "Platform",
   "lines": [
     "AI platform and end-to-end MLOps get stretched thin.",
     "When a term covers every layer, it stops helping.",

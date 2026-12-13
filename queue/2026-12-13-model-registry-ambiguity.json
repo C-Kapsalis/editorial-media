@@ -1,6 +1,7 @@
 {
   "id": "2026-12-13-model-registry-ambiguity",
   "title": "Model registry still means three things",
+  "layer": "Registry",
   "lines": [
     "Model registry still means three different things.",
     "Artifact store. Promotion gate. Full lineage workflow.",

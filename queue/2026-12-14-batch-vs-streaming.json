@@ -1,6 +1,7 @@
 {
   "id": "2026-12-14-batch-vs-streaming",
   "title": "Batch vs streaming is still real",
+  "layer": "Processing",
   "lines": [
     "Batch versus streaming is still a real boundary.",
     "Calling everything real-time does not remove the tradeoffs.",

@@ -1,6 +1,7 @@
 {
   "id": "2026-12-13-feature-vs-vector-vs-context",
   "title": "Feature store vs vector vs context",
+  "layer": "Features",
   "lines": [
     "Feature store. Vector store. Context store.",
     "One is consistency. One is retrieval. One is often a rebrand.",

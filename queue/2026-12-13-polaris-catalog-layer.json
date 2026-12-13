@@ -1,6 +1,7 @@
 {
   "id": "2026-12-13-polaris-catalog-layer",
   "title": "Polaris sits in the catalog layer",
+  "layer": "Catalog",
   "lines": [
     "Polaris belongs in the catalog layer for Iceberg.",
     "Not the table format. Not the query engine.",
