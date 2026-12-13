@@ -1,40 +1,40 @@
-# Short brand template (v2)
+# Short brand template (v3 — Remotion)
 
 Positioning kinetic-text Shorts for @c_kapsalis_tech.
 
+## Stack
+- **Default renderer:** Remotion (React motion) via GitHub Actions
+- **Fallback:** ffmpeg (`mode: ffmpeg` in queue JSON)
+- **Paid option:** OpenRouter (`mode: openrouter`)
+
 ## Visual system
 - Canvas: 1080×1920, 15s, 30fps
-- Background: `#0B1220` (deep navy)
-- Accent: `#3ECFCF` (teal — stack / boundary clarity)
-- Text: white
-- Secondary text: white @ 70%
+- Background: `#0B1220`
+- Accent: `#3ECFCF`
+- Text: white, system UI / Inter stack
+- Motion: spring-in per beat, progress dots, 1s end card
 
-## Layout (safe zones)
-- Top 180px: layer tag + accent bar (keep clear of YouTube UI)
-- Center: judgment text, max ~4 lines, word-safe wrap
-- Bottom 160px: handle + progress dots
+## Layout
+- Left teal accent bar
+- Layer tag (uppercase) top-left
+- Center judgment card with left accent edge
+- Progress dots + handle in lower safe zone
+- End card: title + tagline + handle
 
-## Motion structure
-| Time | Content |
-|------|---------|
-| 0–5s | Beat 1 — setup / category tension |
-| 5–10s | Beat 2 — the distinction |
-| 10–14s | Beat 3 — judgment |
-| 14–15s | End card — title + handle |
-
-## Voice on screen
-- One judgment per Short
-- No hype, no employer product pitch
-- Layer tag is a stack placement (Catalog, Serving, Processing, Platform, Features)
-
-## Queue JSON fields
+## Queue JSON
 ```json
 {
   "id": "...",
   "title": "...",
   "layer": "Serving",
   "lines": ["beat1", "beat2", "beat3"],
-  "description": "caption for YouTube",
-  "mode": "ffmpeg"
+  "description": "YouTube caption",
+  "mode": "remotion"
 }
+```
+
+## Local preview
+```bash
+npm install
+npm run studio
 ```

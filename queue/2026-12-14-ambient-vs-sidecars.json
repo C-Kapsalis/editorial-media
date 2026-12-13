@@ -8,5 +8,5 @@
     "The serving team feels the difference either way."
   ],
   "description": "Platform-layer tradeoffs between ambient mesh and sidecars under an ML serving stack.",
-  "mode": "ffmpeg"
+  "mode": "remotion"
 }

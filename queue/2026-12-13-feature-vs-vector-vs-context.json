@@ -8,5 +8,5 @@
     "The naming matters when you decide what to build next."
   ],
   "description": "A bird's-eye distinction between feature stores, vector stores, and the stretched 'context store' label.",
-  "mode": "ffmpeg"
+  "mode": "remotion"
 }

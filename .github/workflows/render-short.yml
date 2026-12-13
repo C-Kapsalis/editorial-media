@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "ffmpeg (free) or openrouter (paid) — applies when item has no mode"
+        description: "remotion (branded, free) | ffmpeg (simple, free) | openrouter (paid)"
         required: false
-        default: "ffmpeg"
+        default: "remotion"
 
 permissions:
   contents: write
@@ -27,18 +27,14 @@ jobs:
         run: |
           set -euo pipefail
           python3 <<'PY'
-          import json, pathlib
+          import json, pathlib, os
           items = []
           for p in sorted(pathlib.Path("queue").glob("*.json")):
               if p.name.startswith("."):
                   continue
               data = json.loads(p.read_text(encoding="utf-8"))
-              items.append({"file": str(p), "id": data["id"], "mode": data.get("mode") or ""})
-          print("items=" + json.dumps(items))
-          with open(pathlib.Path.home() / "items.json", "w") as f:
-              json.dump(items, f)
-          # GitHub output
-          import os
+              mode = data.get("mode") or ""
+              items.append({"file": str(p), "id": data["id"], "mode": mode})
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write("items=" + json.dumps(items) + "\n")
           print(f"Found {len(items)} queue items")
@@ -50,6 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      max-parallel: 4
       matrix:
         item: ${{ fromJson(needs.discover.outputs.items) }}
     steps:
@@ -61,8 +58,27 @@ jobs:
           m="${{ matrix.item.mode }}"
           if [ -z "$m" ]; then m="${{ github.event.inputs.mode }}"; fi
           if [ -z "$m" ] || [ "$m" = "null" ]; then m="${{ vars.SHORTS_MODE }}"; fi
-          if [ -z "$m" ]; then m="ffmpeg"; fi
+          if [ -z "$m" ]; then m="remotion"; fi
           echo "mode=$m" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node
+        if: steps.mode.outputs.mode == 'remotion'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install npm deps
+        if: steps.mode.outputs.mode == 'remotion'
+        run: npm ci || npm install
+
+      - name: Ensure Chrome for Remotion
+        if: steps.mode.outputs.mode == 'remotion'
+        run: npx remotion browser ensure
+
+      - name: Render with Remotion (branded)
+        if: steps.mode.outputs.mode == 'remotion'
+        run: node scripts/render_remotion_short.mjs "${{ matrix.item.file }}"
 
       - name: Install ffmpeg fonts
         if: steps.mode.outputs.mode == 'ffmpeg'
@@ -70,7 +86,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core
 
-      - name: Render with ffmpeg (free)
+      - name: Render with ffmpeg (simple)
         if: steps.mode.outputs.mode == 'ffmpeg'
         run: python3 scripts/render_ffmpeg_short.py "${{ matrix.item.file }}"
 

@@ -8,5 +8,5 @@
     "Keep the boundary clear when you choose tools."
   ],
   "description": "A positioning note on the boundary between inference engines and Kubernetes serving control planes in the MLOps stack.",
-  "mode": "ffmpeg"
+  "mode": "remotion"
 }

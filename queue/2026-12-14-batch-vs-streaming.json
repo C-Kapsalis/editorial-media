@@ -8,5 +8,5 @@
     "It only moves latency and cost somewhere else."
   ],
   "description": "Why the batch vs streaming boundary still matters in the processing layer.",
-  "mode": "ffmpeg"
+  "mode": "remotion"
 }

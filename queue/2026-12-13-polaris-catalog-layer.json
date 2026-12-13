@@ -8,5 +8,5 @@
     "Blurred boundaries make the landscape harder to navigate."
   ],
   "description": "Where Apache Polaris sits in the lakehouse stack — catalog layer, not format or engine.",
-  "mode": "ffmpeg"
+  "mode": "remotion"
 }

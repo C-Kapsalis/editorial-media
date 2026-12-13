@@ -1,11 +1,12 @@
 {
   "id": "example-model-registry",
   "title": "Model registry still means three things",
+  "layer": "Registry",
   "lines": [
     "Model registry still means three different things.",
-    "Artifact store. Promotion gate. Full lineage.",
-    "Loose names stop helping the buyer choose."
+    "Artifact store. Promotion gate. Full lineage workflow.",
+    "Loose category names stop helping the buyer choose."
   ],
-  "description": "Example queue item for the Shorts pipeline. Safe to delete after first successful run.",
-  "mode": "ffmpeg"
+  "description": "Example Short for the Remotion pipeline.",
+  "mode": "remotion"
 }
