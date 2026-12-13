@@ -7,6 +7,7 @@
     "Disaggregated serving is a control-plane story.",
     "Position the scheduler, not only the token path."
   ],
-  "description": "Serving stack map: engine vs orchestrator. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "description": "Serving: engine vs orchestrator. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "pinComment": "Are you evaluating llm-d as an engine replacement or as orchestration above the engine?",
   "mode": "ffmpeg"
 }

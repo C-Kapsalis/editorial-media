@@ -7,6 +7,7 @@
     "Latency budget and failure model decide the path.",
     "One pipeline name for both is marketing, not architecture."
   ],
-  "description": "Processing layer clarity: job first, tool second. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "description": "Processing layer: job first. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "pinComment": "Is your batch vs streaming choice driven by latency budget or by tool fashion?",
   "mode": "ffmpeg"
 }

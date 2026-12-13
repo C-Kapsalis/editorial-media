@@ -7,6 +7,7 @@
     "One is training-time features. One is retrieval. One is session state.",
     "Buyers lose when the category name hides the boundary."
   ],
-  "description": "Three stores, three jobs. Positioning fails when the layer is blurred. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "description": "Three stores, three jobs. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "pinComment": "Which job are you actually buying: training features, retrieval, or session context?",
   "mode": "ffmpeg"
 }

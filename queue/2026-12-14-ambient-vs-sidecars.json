@@ -7,6 +7,7 @@
     "The buyer question is operational ownership, not slogan speed.",
     "Map the control path before you pick the story."
   ],
-  "description": "Mesh architecture is a boundary choice. Position the ops cost, not the buzzword. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "description": "Mesh is a boundary choice. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "pinComment": "For mesh under ML serving, what matters more to you: ops ownership or install speed?",
   "mode": "ffmpeg"
 }

@@ -7,6 +7,7 @@
     "Artifact store. Promotion gate. Full lineage workflow.",
     "Loose category names stop helping the buyer choose."
   ],
-  "description": "Positioning note on overloaded MLOps category terms. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "description": "Overloaded MLOps category terms. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "pinComment": "On your team, is model registry an artifact store, a promotion gate, or full lineage?",
   "mode": "ffmpeg"
 }

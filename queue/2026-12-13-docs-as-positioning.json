@@ -7,6 +7,7 @@
     "the positioning is unfinished.",
     "Clear category language is part of the product."
   ],
-  "description": "Documentation is a positioning signal. If the stack placement is unclear, the product story is incomplete. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "description": "Docs as positioning signal. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "pinComment": "Can your product docs answer where it sits in the stack in one sentence?",
   "mode": "ffmpeg"
 }

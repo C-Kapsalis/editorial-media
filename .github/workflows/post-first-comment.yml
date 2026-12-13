@@ -1,0 +1,36 @@
+name: Post first comment
+
+on:
+  schedule:
+    # Every 30 minutes — catch Buffer publishes soon after go-live
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Post first comments for matched Shorts
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python3 scripts/post_youtube_first_comment.py
+
+      - name: Commit state if changed
+        run: |
+          if git diff --quiet comments/posted.json 2>/dev/null; then
+            echo "No state change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p comments
+          git add comments/posted.json
+          git commit -m "chore: record posted first comments" || exit 0
+          git push

@@ -7,6 +7,7 @@
     "Formats define files. Catalogs define who sees which tables.",
     "Stack maps break when those layers are sold as one box."
   ],
-  "description": "Keep table format and catalog as separate layers in the lakehouse map. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "description": "Keep table format and catalog separate. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "pinComment": "Do your docs still blur table format and catalog into one lakehouse box?",
   "mode": "ffmpeg"
 }
