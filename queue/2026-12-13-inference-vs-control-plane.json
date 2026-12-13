@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-13-inference-vs-control-plane",
+  "title": "Inference engine vs control plane",
+  "lines": [
+    "Inference engine and Kubernetes control plane are not the same layer.",
+    "Mixing them is how serving paths get rebuilt later.",
+    "Keep the boundary clear when you choose tools."
+  ],
+  "description": "A positioning note on the boundary between inference engines and Kubernetes serving control planes in the MLOps stack.",
+  "mode": "ffmpeg"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-13-feature-vs-vector-vs-context",
+  "title": "Feature store vs vector vs context",
+  "lines": [
+    "Feature store. Vector store. Context store.",
+    "One is consistency. One is retrieval. One is often a rebrand.",
+    "The naming matters when you decide what to build next."
+  ],
+  "description": "A bird's-eye distinction between feature stores, vector stores, and the stretched 'context store' label.",
+  "mode": "ffmpeg"
+}

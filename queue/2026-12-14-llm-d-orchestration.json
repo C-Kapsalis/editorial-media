@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-14-llm-d-orchestration",
+  "title": "llm-d is orchestration, not the engine",
+  "lines": [
+    "llm-d sits above the inference engine.",
+    "It is distributed orchestration, not a replacement.",
+    "That distinction helps when choosing what to adopt."
+  ],
+  "description": "How llm-d sits in the serving stack relative to inference engines.",
+  "mode": "ffmpeg"
+}

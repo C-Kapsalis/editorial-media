@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-14-batch-vs-streaming",
+  "title": "Batch vs streaming is still real",
+  "lines": [
+    "Batch versus streaming is still a real boundary.",
+    "Calling everything real-time does not remove the tradeoffs.",
+    "It only moves latency and cost somewhere else."
+  ],
+  "description": "Why the batch vs streaming boundary still matters in the processing layer.",
+  "mode": "ffmpeg"
+}

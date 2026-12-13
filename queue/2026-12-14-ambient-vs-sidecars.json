@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-14-ambient-vs-sidecars",
+  "title": "Ambient mesh vs sidecars",
+  "lines": [
+    "Ambient mesh versus sidecars is a platform-layer choice.",
+    "It changes cost and complexity under serving.",
+    "The serving team feels the difference either way."
+  ],
+  "description": "Platform-layer tradeoffs between ambient mesh and sidecars under an ML serving stack.",
+  "mode": "ffmpeg"
+}

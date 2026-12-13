@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-14-where-it-fits",
+  "title": "Which layer does it belong to?",
+  "lines": [
+    "Building something and unsure which layer it belongs to?",
+    "Data, features, training, serving, or platform.",
+    "One clear layer beats a vague end-to-end claim."
+  ],
+  "description": "A simple framing question for placing new MLOps work in the stack.",
+  "mode": "ffmpeg"
+}

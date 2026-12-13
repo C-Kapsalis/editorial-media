@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-13-polaris-catalog-layer",
+  "title": "Polaris sits in the catalog layer",
+  "lines": [
+    "Polaris belongs in the catalog layer for Iceberg.",
+    "Not the table format. Not the query engine.",
+    "Blurred boundaries make the landscape harder to navigate."
+  ],
+  "description": "Where Apache Polaris sits in the lakehouse stack — catalog layer, not format or engine.",
+  "mode": "ffmpeg"
+}

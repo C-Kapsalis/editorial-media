@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-13-model-registry-ambiguity",
+  "title": "Model registry still means three things",
+  "lines": [
+    "Model registry still means three different things.",
+    "Artifact store. Promotion gate. Full lineage workflow.",
+    "Loose category names stop helping the buyer choose."
+  ],
+  "description": "Why overloaded model registry language confuses buyers and builders in MLOps.",
+  "mode": "ffmpeg"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-13-docs-as-positioning",
+  "title": "Docs are positioning",
+  "lines": [
+    "If the docs cannot say where a project sits,",
+    "the positioning is unfinished.",
+    "Clear category language is part of the product."
+  ],
+  "description": "Documentation is a positioning signal. If the stack placement is unclear, the product story is incomplete.",
+  "mode": "ffmpeg"
+}
