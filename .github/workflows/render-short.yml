@@ -66,11 +66,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: npm
+          # No package-lock yet — do not set cache: npm (it requires a lockfile)
 
       - name: Install npm deps
         if: steps.mode.outputs.mode == 'remotion'
-        run: npm ci || npm install
+        run: npm install
 
       - name: Ensure Chrome for Remotion
         if: steps.mode.outputs.mode == 'remotion'
