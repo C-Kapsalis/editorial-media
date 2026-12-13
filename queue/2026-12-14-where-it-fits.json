@@ -1,12 +1,12 @@
 {
   "id": "2026-12-14-where-it-fits",
-  "title": "Which layer does it belong to?",
-  "layer": "Stack map",
+  "title": "Where it fits is the product",
+  "layer": "Positioning",
   "lines": [
-    "Building something and unsure which layer it belongs to?",
-    "Data, features, training, serving, or platform.",
-    "One clear layer beats a vague end-to-end claim."
+    "Buyers do not need another feature grid.",
+    "They need a clear answer to where it sits.",
+    "That map is the positioning deliverable."
   ],
-  "description": "A simple framing question for placing new MLOps work in the stack.",
-  "mode": "remotion"
+  "description": "Stack placement is the core offer of this account. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "mode": "ffmpeg"
 }

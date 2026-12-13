@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Render a branded 15s vertical kinetic-text Short with ffmpeg.
+"""Render a branded 15s vertical Short with ASS (libass) + ffmpeg.
 
-Brand (v2):
+Brand system:
   bg #0B1220, accent #3ECFCF, white type
-  left accent bar, layer tag, progress dots, 1s end card
+  left accent bar, layer tag, 3 timed judgment beats, handle, 1s end card
+
+ASS handles word-safe wrapping and outlines. drawbox only for chrome bars.
 
 Input: path to queue JSON
 Output: short.mp4 in cwd
@@ -14,24 +16,34 @@ import json
 import subprocess
 import sys
 import textwrap
+import tempfile
 from pathlib import Path
 
+W, H = 1080, 1920
+DURATION = 15.0
+FPS = 30
 BG = "0x0B1220"
-ACCENT = "0x3ECFCF"
-WHITE = "white"
+ACCENT_BOX = "0x3ECFCF"
+
+# ASS colours: &HAABBGGRR
+ASS_WHITE = "&H00FFFFFF"
+ASS_ACCENT = "&H00CFCF3E"  # #3ECFCF
+ASS_MUTED = "&H00A0A8B8"
+ASS_BLACK = "&H00000000"
+ASS_SHADOW = "&H80000000"
 
 
-def escape_drawtext(s: str) -> str:
+def ass_escape(s: str) -> str:
+    """Escape ASS special characters in dialogue text."""
     return (
         s.replace("\\", "\\\\")
-        .replace(":", "\\:")
-        .replace("'", "\\'")
-        .replace("%", "\\%")
-        .replace("\n", "\\n")
+        .replace("{", "\\{")
+        .replace("}", "\\}")
+        .replace("\n", r"\N")
     )
 
 
-def wrap_beat(text: str, width: int = 24, max_lines: int = 4) -> str:
+def wrap_beat(text: str, width: int = 22, max_lines: int = 4) -> str:
     text = " ".join(str(text).split())
     lines = textwrap.wrap(
         text,
@@ -42,6 +54,114 @@ def wrap_beat(text: str, width: int = 24, max_lines: int = 4) -> str:
     return "\n".join(lines) if lines else text
 
 
+def ts(seconds: float) -> str:
+    """ASS timestamp H:MM:SS.cc"""
+    if seconds < 0:
+        seconds = 0.0
+    h = int(seconds // 3600)
+    m = int((seconds % 3600) // 60)
+    s = int(seconds % 60)
+    cs = int(round((seconds - int(seconds)) * 100))
+    if cs >= 100:
+        s += 1
+        cs = 0
+    return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
+
+
+def build_ass(
+    layer: str,
+    beats: list[str],
+    title: str,
+    handle: str = "@c_kapsalis_tech",
+    tagline: str = "Where it sits in the stack",
+    github: str = "github.com/C-Kapsalis",
+) -> str:
+    layer_u = layer.upper()
+    wrapped = [wrap_beat(b) for b in beats]
+    end_title = wrap_beat(title, width=26, max_lines=3)
+
+    # Beat windows: 0-4.6, 4.6-9.2, 9.2-13.8; end card 13.8-15
+    windows = [(0.0, 4.6), (4.6, 9.2), (9.2, 13.8)]
+
+    lines: list[str] = [
+        "[Script Info]",
+        "ScriptType: v4.00+",
+        f"PlayResX: {W}",
+        f"PlayResY: {H}",
+        "WrapStyle: 2",
+        "ScaledBorderAndShadow: yes",
+        "YCbCr Matrix: None",
+        "",
+        "[V4+ Styles]",
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, "
+        "OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
+        "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
+        "Alignment, MarginL, MarginR, MarginV, Encoding",
+        # Layer tag — top-left, teal, no outline box
+        f"Style: Layer,DejaVu Sans,{28},{ASS_ACCENT},{ASS_ACCENT},{ASS_BLACK},{ASS_SHADOW},"
+        "1,0,0,0,100,100,0,0,1,0,0,7,56,56,100,1",
+        # Main judgment beat — center, white, thick outline
+        f"Style: Beat,DejaVu Sans,{52},{ASS_WHITE},{ASS_WHITE},{ASS_BLACK},{ASS_SHADOW},"
+        "1,0,0,0,100,100,0,0,1,4,0,5,72,72,0,1",
+        # Handle footer
+        f"Style: Handle,DejaVu Sans,{26},{ASS_MUTED},{ASS_MUTED},{ASS_BLACK},{ASS_SHADOW},"
+        "0,0,0,0,100,100,0,0,1,0,0,2,40,40,100,1",
+        # End card title
+        f"Style: EndTitle,DejaVu Sans,{46},{ASS_WHITE},{ASS_WHITE},{ASS_BLACK},{ASS_SHADOW},"
+        "1,0,0,0,100,100,0,0,1,3,0,5,72,72,0,1",
+        # End card tagline
+        f"Style: Tagline,DejaVu Sans,{28},{ASS_ACCENT},{ASS_ACCENT},{ASS_BLACK},{ASS_SHADOW},"
+        "0,0,0,0,100,100,0,0,1,0,0,2,40,40,520,1",
+        # GitHub line on end card
+        f"Style: GitHub,DejaVu Sans,{24},{ASS_MUTED},{ASS_MUTED},{ASS_BLACK},{ASS_SHADOW},"
+        "0,0,0,0,100,100,0,0,1,0,0,2,40,40,80,1",
+        "",
+        "[Events]",
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+    ]
+
+    # Layer tag full duration
+    lines.append(
+        f"Dialogue: 0,{ts(0)},{ts(DURATION)},Layer,,0,0,0,,{ass_escape(layer_u)}"
+    )
+
+    # Handle during beats
+    lines.append(
+        f"Dialogue: 0,{ts(0)},{ts(13.8)},Handle,,0,0,0,,{ass_escape(handle)}"
+    )
+
+    # Three judgment beats with short fade
+    for i, text in enumerate(wrapped):
+        start, end = windows[i]
+        body = ass_escape(text)
+        # \fad(200,150) fade in/out
+        lines.append(
+            f"Dialogue: 0,{ts(start)},{ts(end)},Beat,,0,0,0,,"
+            f"{{\\fad(200,150)}}{body}"
+        )
+
+    # End card
+    lines.append(
+        f"Dialogue: 0,{ts(13.8)},{ts(DURATION)},EndTitle,,0,0,0,,"
+        f"{{\\fad(180,0)}}{ass_escape(end_title)}"
+    )
+    lines.append(
+        f"Dialogue: 0,{ts(13.8)},{ts(DURATION)},Tagline,,0,0,0,,"
+        f"{{\\fad(180,0)}}{ass_escape(tagline)}"
+    )
+    lines.append(
+        f"Dialogue: 0,{ts(13.8)},{ts(DURATION)},GitHub,,0,0,0,,"
+        f"{{\\fad(180,0)}}{ass_escape(github)}"
+    )
+    # Handle on end card too
+    lines.append(
+        f"Dialogue: 0,{ts(13.8)},{ts(DURATION)},Handle,,0,0,0,,"
+        f"{{\\fad(180,0)}}{ass_escape(handle)}"
+    )
+
+    return "\n".join(lines) + "\n"
+
+
 def main() -> int:
     if len(sys.argv) < 2:
         print("usage: render_ffmpeg_short.py <queue.json>", file=sys.stderr)
@@ -49,115 +169,54 @@ def main() -> int:
 
     data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     title = str(data.get("title") or "Positioning note").strip()
-    layer = str(data.get("layer") or "MLOps stack").strip().upper()
-    lines = [str(x).strip() for x in data.get("lines") or [] if str(x).strip()]
-    if not lines:
-        lines = [title]
+    layer = str(data.get("layer") or "MLOps stack").strip()
+    lines_in = [str(x).strip() for x in data.get("lines") or [] if str(x).strip()]
+    if not lines_in:
+        lines_in = [title]
 
-    beats = lines[:3]
+    beats = lines_in[:3]
     while len(beats) < 3:
         beats.append(beats[-1])
-    wrapped = [wrap_beat(b) for b in beats]
 
-    filters: list[str] = []
+    ass_text = build_ass(layer=layer, beats=beats, title=title)
 
-    # Left accent bar (full duration)
-    filters.append(
-        f"drawbox=x=0:y=0:w=12:h=1920:color={ACCENT}:t=fill"
-    )
+    with tempfile.TemporaryDirectory() as tmp:
+        ass_path = Path(tmp) / "short.ass"
+        ass_path.write_text(ass_text, encoding="utf-8")
 
-    # Thin top accent line under safe zone
-    filters.append(
-        f"drawbox=x=48:y=160:w=984:h=3:color={ACCENT}@0.85:t=fill"
-    )
-
-    # Layer tag (persistent)
-    filters.append(
-        "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:"
-        f"text='{escape_drawtext(layer)}':fontcolor={ACCENT}:fontsize=28:"
-        "x=56:y=100"
-    )
-
-    # Three judgment beats (0-5, 5-10, 10-14) — leave last 1s for end card
-    for i, text in enumerate(wrapped):
-        start = i * 5
-        end = 14 if i == 2 else start + 5
-        t = escape_drawtext(text)
-        filters.append(
-            "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:"
-            f"text='{t}':fontcolor={WHITE}:fontsize=50:line_spacing=18:"
-            f"x=(w-text_w)/2:y=(h-text_h)/2-40:"
-            f"enable='between(t,{start},{end})':"
-            f"box=1:boxcolor=black@0.50:boxborderw=32"
+        # Chrome bars (ASS is weak at full-height thin geometry)
+        # Left accent bar + thin top rule under safe zone
+        vf = (
+            f"drawbox=x=0:y=0:w=12:h={H}:color={ACCENT_BOX}:t=fill,"
+            f"drawbox=x=48:y=160:w=984:h=3:color={ACCENT_BOX}@0.85:t=fill,"
+            f"ass={ass_path}"
         )
 
-    # Progress dots under center (active = accent)
-    # Positions centered around mid
-    dot_ys = 1520
-    for i, x in enumerate([490, 540, 590]):
-        # inactive ring-ish dots full time, active filled during beat
-        filters.append(
-            f"drawbox=x={x}:y={dot_ys}:w=14:h=14:color=white@0.25:t=fill"
-        )
-        start = i * 5
-        end = 14 if i == 2 else start + 5
-        filters.append(
-            f"drawbox=x={x}:y={dot_ys}:w=14:h=14:color={ACCENT}:t=fill:"
-            f"enable='between(t,{start},{end})'"
-        )
-
-    # Handle footer (0-14s)
-    filters.append(
-        "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:"
-        "text='c_kapsalis_tech':fontcolor=white@0.65:fontsize=26:"
-        "x=(w-text_w)/2:y=h-120:"
-        "enable='lt(t,14)'"
-    )
-
-    # End card (14-15s): title + handle + accent
-    end_title = escape_drawtext(wrap_beat(title, width=28, max_lines=3))
-    filters.append(
-        "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:"
-        f"text='{end_title}':fontcolor={WHITE}:fontsize=44:line_spacing=14:"
-        "x=(w-text_w)/2:y=(h-text_h)/2-60:"
-        "enable='gte(t,14)'"
-    )
-    filters.append(
-        "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:"
-        f"text='Where it sits in the stack':fontcolor={ACCENT}:fontsize=28:"
-        "x=(w-text_w)/2:y=(h/2)+80:"
-        "enable='gte(t,14)'"
-    )
-    filters.append(
-        "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:"
-        "text='c_kapsalis_tech':fontcolor=white@0.8:fontsize=28:"
-        "x=(w-text_w)/2:y=h-120:"
-        "enable='gte(t,14)'"
-    )
-
-    vf = ",".join(filters)
-    out = Path("short.mp4")
-
-    cmd = [
-        "ffmpeg",
-        "-y",
-        "-f",
-        "lavfi",
-        "-i",
-        f"color=c={BG}:s=1080x1920:d=15:r=30",
-        "-vf",
-        vf,
-        "-c:v",
-        "libx264",
-        "-pix_fmt",
-        "yuv420p",
-        "-t",
-        "15",
-        str(out),
-    ]
-    print("Running:", " ".join(cmd), flush=True)
-    subprocess.check_call(cmd)
-    print(f"Wrote {out.resolve()}")
+        out = Path("short.mp4")
+        cmd = [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            f"color=c={BG}:s={W}x{H}:d={DURATION}:r={FPS}",
+            "-vf",
+            vf,
+            "-c:v",
+            "libx264",
+            "-profile:v",
+            "high",
+            "-pix_fmt",
+            "yuv420p",
+            "-movflags",
+            "+faststart",
+            "-t",
+            str(DURATION),
+            str(out),
+        ]
+        print("Running:", " ".join(cmd), flush=True)
+        subprocess.check_call(cmd)
+        print(f"Wrote {out.resolve()}")
     return 0
 
 

@@ -13,18 +13,16 @@ Public media assets for @c_kapsalis_tech editorial posts (diagrams, short videos
 
 | Mode | Cost | Quality | How |
 |------|------|---------|-----|
-| `ffmpeg` (default) | Free | Clean kinetic text | No secrets needed |
-| `openrouter` | Paid (~$0.02–0.10+/s) | AI video | Requires `OPENROUTER_API_KEY` secret |
+| `ffmpeg` (**default**) | Free | Branded ASS kinetic text | No secrets; libass + drawbox chrome |
+| `remotion` | Free | Spring motion UI | npm + Chrome in CI |
+| `openrouter` | Paid (~$0.02–0.10+/s) | AI B-roll | Requires `OPENROUTER_API_KEY` secret |
 
-**API keys are never committed.** They live only in GitHub Actions secrets. The public workflow file only references `${{ secrets.OPENROUTER_API_KEY }}` — outsiders cannot read the value.
+**API keys are never committed.** They live only in GitHub Actions secrets.
 
-### One-time setup (you)
-
-1. Repo already exists (this one).
-2. Optional: GitHub → Settings → Secrets and variables → Actions → New repository secret:
-   - Name: `OPENROUTER_API_KEY`
-   - Value: your OpenRouter key
-3. Optional: set default mode via repo variable `SHORTS_MODE` = `ffmpeg` or `openrouter`.
+### Brand (ffmpeg ASS)
+- Navy plate `#0B1220`, teal accent `#3ECFCF`
+- Layer tag, 3 judgment beats, handle, end card with `github.com/C-Kapsalis`
+- Word-safe wrap via Python → ASS (no mid-word □)
 
 ### Queue format (`queue/*.json`)
 
@@ -32,19 +30,16 @@ Public media assets for @c_kapsalis_tech editorial posts (diagrams, short videos
 {
   "id": "2026-12-13-model-registry",
   "title": "Model registry still means three things",
+  "layer": "Registry",
   "lines": [
     "Model registry still means three different things.",
     "Artifact store. Promotion gate. Full lineage workflow.",
     "Loose category names stop helping the buyer choose."
   ],
-  "description": "Positioning note on overloaded MLOps category terms.",
+  "description": "Positioning note. More: https://github.com/C-Kapsalis",
   "mode": "ffmpeg"
 }
 ```
-
-- `lines`: 2–4 short beats for on-screen text (ffmpeg mode).
-- `mode`: `ffmpeg` | `openrouter` (optional; falls back to repo default).
-- For OpenRouter, `lines` are joined into the video prompt; keep them visual and concrete.
 
 ### Trigger
 
@@ -54,5 +49,4 @@ Public media assets for @c_kapsalis_tech editorial posts (diagrams, short videos
 ### Output
 
 Release tag `short-<id>` with `short.mp4`.  
-Example URL pattern:
-`https://github.com/C-Kapsalis/editorial-media/releases/download/short-<id>/short.mp4`
+Example: `https://github.com/C-Kapsalis/editorial-media/releases/download/short-<id>/short.mp4`

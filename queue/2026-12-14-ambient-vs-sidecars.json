@@ -1,12 +1,12 @@
 {
   "id": "2026-12-14-ambient-vs-sidecars",
-  "title": "Ambient mesh vs sidecars",
+  "title": "Ambient vs sidecars is a boundary fight",
   "layer": "Platform",
   "lines": [
-    "Ambient mesh versus sidecars is a platform-layer choice.",
-    "It changes cost and complexity under serving.",
-    "The serving team feels the difference either way."
+    "Ambient mesh and sidecar mesh solve the same plane differently.",
+    "The buyer question is operational ownership, not slogan speed.",
+    "Map the control path before you pick the story."
   ],
-  "description": "Platform-layer tradeoffs between ambient mesh and sidecars under an ML serving stack.",
-  "mode": "remotion"
+  "description": "Mesh architecture is a boundary choice. Position the ops cost, not the buzzword. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "mode": "ffmpeg"
 }

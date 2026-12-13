@@ -1,12 +1,12 @@
 {
   "id": "2026-12-13-polaris-catalog-layer",
-  "title": "Polaris sits in the catalog layer",
-  "layer": "Catalog",
+  "title": "Catalogs are not table formats",
+  "layer": "Lakehouse",
   "lines": [
-    "Polaris belongs in the catalog layer for Iceberg.",
-    "Not the table format. Not the query engine.",
-    "Blurred boundaries make the landscape harder to navigate."
+    "Iceberg is a table format. Polaris is a catalog.",
+    "Formats define files. Catalogs define who sees which tables.",
+    "Stack maps break when those layers are sold as one box."
   ],
-  "description": "Where Apache Polaris sits in the lakehouse stack — catalog layer, not format or engine.",
-  "mode": "remotion"
+  "description": "Keep table format and catalog as separate layers in the lakehouse map. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "mode": "ffmpeg"
 }

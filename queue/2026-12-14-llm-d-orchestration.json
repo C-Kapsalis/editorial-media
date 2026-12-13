@@ -1,12 +1,12 @@
 {
   "id": "2026-12-14-llm-d-orchestration",
-  "title": "llm-d is orchestration, not the engine",
+  "title": "llm-d is orchestration, not just serving",
   "layer": "Serving",
   "lines": [
-    "llm-d sits above the inference engine.",
-    "It is distributed orchestration, not a replacement.",
-    "That distinction helps when choosing what to adopt."
+    "llm-d sits above raw engines like vLLM.",
+    "Disaggregated serving is a control-plane story.",
+    "Position the scheduler, not only the token path."
   ],
-  "description": "How llm-d sits in the serving stack relative to inference engines.",
-  "mode": "remotion"
+  "description": "Serving stack map: engine vs orchestrator. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "mode": "ffmpeg"
 }

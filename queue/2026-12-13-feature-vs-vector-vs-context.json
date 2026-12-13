@@ -1,12 +1,12 @@
 {
   "id": "2026-12-13-feature-vs-vector-vs-context",
-  "title": "Feature store vs vector vs context",
+  "title": "Feature vs vector vs context",
   "layer": "Features",
   "lines": [
-    "Feature store. Vector store. Context store.",
-    "One is consistency. One is retrieval. One is often a rebrand.",
-    "The naming matters when you decide what to build next."
+    "Feature store, vector store, and context store are not the same job.",
+    "One is training-time features. One is retrieval. One is session state.",
+    "Buyers lose when the category name hides the boundary."
   ],
-  "description": "A bird's-eye distinction between feature stores, vector stores, and the stretched 'context store' label.",
-  "mode": "remotion"
+  "description": "Three stores, three jobs. Positioning fails when the layer is blurred. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "mode": "ffmpeg"
 }

@@ -1,12 +1,12 @@
 {
   "id": "2026-12-13-inference-vs-control-plane",
-  "title": "Inference engine vs control plane",
+  "title": "Inference is not the control plane",
   "layer": "Serving",
   "lines": [
-    "Inference engine and Kubernetes control plane are not the same layer.",
-    "Mixing them is how serving paths get rebuilt later.",
-    "Keep the boundary clear when you choose tools."
+    "Serving runtimes ship tokens. Control planes decide who gets capacity.",
+    "Routers, schedulers, and gateways sit above the engine.",
+    "Calling everything an inference server confuses the buyer."
   ],
-  "description": "A positioning note on the boundary between inference engines and Kubernetes serving control planes in the MLOps stack.",
-  "mode": "remotion"
+  "description": "Separate the engine from the control plane when you map serving. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "mode": "ffmpeg"
 }

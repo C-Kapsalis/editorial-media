@@ -1,12 +1,12 @@
 {
   "id": "2026-12-14-batch-vs-streaming",
-  "title": "Batch vs streaming is still real",
+  "title": "Batch vs streaming is a job split",
   "layer": "Processing",
   "lines": [
-    "Batch versus streaming is still a real boundary.",
-    "Calling everything real-time does not remove the tradeoffs.",
-    "It only moves latency and cost somewhere else."
+    "Batch and streaming are different jobs, not a maturity ladder.",
+    "Latency budget and failure model decide the path.",
+    "One pipeline name for both is marketing, not architecture."
   ],
-  "description": "Why the batch vs streaming boundary still matters in the processing layer.",
-  "mode": "remotion"
+  "description": "Processing layer clarity: job first, tool second. More: https://github.com/C-Kapsalis · X: @c_kapsalis_tech",
+  "mode": "ffmpeg"
 }

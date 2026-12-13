@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "remotion (branded, free) | ffmpeg (simple, free) | openrouter (paid)"
+        description: "ffmpeg (branded ASS, free default) | remotion | openrouter"
         required: false
-        default: "remotion"
+        default: "ffmpeg"
 
 permissions:
   contents: write
@@ -58,7 +58,7 @@ jobs:
           m="${{ matrix.item.mode }}"
           if [ -z "$m" ]; then m="${{ github.event.inputs.mode }}"; fi
           if [ -z "$m" ] || [ "$m" = "null" ]; then m="${{ vars.SHORTS_MODE }}"; fi
-          if [ -z "$m" ]; then m="remotion"; fi
+          if [ -z "$m" ]; then m="ffmpeg"; fi
           echo "mode=$m" >> "$GITHUB_OUTPUT"
 
       - name: Setup Node
@@ -75,17 +75,17 @@ jobs:
         if: steps.mode.outputs.mode == 'remotion'
         run: npx remotion browser ensure
 
-      - name: Render with Remotion (branded)
+      - name: Render with Remotion
         if: steps.mode.outputs.mode == 'remotion'
         run: node scripts/render_remotion_short.mjs "${{ matrix.item.file }}"
 
-      - name: Install ffmpeg fonts
+      - name: Install ffmpeg + fonts (ASS)
         if: steps.mode.outputs.mode == 'ffmpeg'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core
 
-      - name: Render with ffmpeg (simple)
+      - name: Render with branded ASS + ffmpeg
         if: steps.mode.outputs.mode == 'ffmpeg'
         run: python3 scripts/render_ffmpeg_short.py "${{ matrix.item.file }}"
 

@@ -7,6 +7,6 @@
     "Artifact store. Promotion gate. Full lineage workflow.",
     "Loose category names stop helping the buyer choose."
   ],
-  "description": "Example Short for the Remotion pipeline.",
-  "mode": "remotion"
+  "description": "Example queue item. More: https://github.com/C-Kapsalis",
+  "mode": "ffmpeg"
 }
