@@ -65,8 +65,7 @@ jobs:
         if: steps.mode.outputs.mode == 'remotion'
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
-          # No package-lock yet — do not set cache: npm (it requires a lockfile)
+          node-version: "22"
 
       - name: Install npm deps
         if: steps.mode.outputs.mode == 'remotion'

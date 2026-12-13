@@ -12,6 +12,7 @@ export type PositioningShortProps = {
   layer: string;
   lines: string[];
   handle: string;
+  brandUrl: string;
 };
 
 export const defaultProps: PositioningShortProps = {
@@ -23,14 +24,15 @@ export const defaultProps: PositioningShortProps = {
     "Loose category names stop helping the buyer choose.",
   ],
   handle: "c_kapsalis_tech",
+  brandUrl: "github.com/C-Kapsalis",
 };
 
 const BG = "#0B1220";
 const ACCENT = "#3ECFCF";
 const WHITE = "#FFFFFF";
 
-const BEAT_FRAMES = 150; // 5s at 30fps
-const END_CARD_START = 420; // last 1s
+const BEAT_FRAMES = 150;
+const END_CARD_START = 420;
 
 function wrapText(text: string, maxChars = 28): string[] {
   const words = text.trim().split(/\s+/);
@@ -140,12 +142,13 @@ const ProgressDots: React.FC<{ beatIndex: number; visible: boolean }> = ({
   );
 };
 
-const EndCard: React.FC<{ title: string; handle: string; frame: number; fps: number }> = ({
-  title,
-  handle,
-  frame,
-  fps,
-}) => {
+const EndCard: React.FC<{
+  title: string;
+  handle: string;
+  brandUrl: string;
+  frame: number;
+  fps: number;
+}> = ({ title, handle, brandUrl, frame, fps }) => {
   const enter = spring({
     frame,
     fps,
@@ -189,7 +192,7 @@ const EndCard: React.FC<{ title: string; handle: string; frame: number; fps: num
           fontSize: 28,
           fontWeight: 600,
           letterSpacing: "0.04em",
-          marginBottom: 48,
+          marginBottom: 24,
           fontFamily: "system-ui, sans-serif",
         }}
       >
@@ -197,12 +200,22 @@ const EndCard: React.FC<{ title: string; handle: string; frame: number; fps: num
       </div>
       <div
         style={{
-          color: "rgba(255,255,255,0.8)",
+          color: "rgba(255,255,255,0.85)",
           fontSize: 28,
           fontFamily: "system-ui, sans-serif",
+          marginBottom: 12,
         }}
       >
         {handle}
+      </div>
+      <div
+        style={{
+          color: ACCENT,
+          fontSize: 26,
+          fontFamily: "system-ui, sans-serif",
+        }}
+      >
+        {brandUrl}
       </div>
     </div>
   );
@@ -213,6 +226,7 @@ export const PositioningShort: React.FC<PositioningShortProps> = ({
   layer,
   lines,
   handle,
+  brandUrl,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -225,7 +239,6 @@ export const PositioningShort: React.FC<PositioningShortProps> = ({
 
   return (
     <AbsoluteFill style={{ backgroundColor: BG }}>
-      {/* Left accent bar */}
       <div
         style={{
           position: "absolute",
@@ -236,8 +249,6 @@ export const PositioningShort: React.FC<PositioningShortProps> = ({
           backgroundColor: ACCENT,
         }}
       />
-
-      {/* Top rule */}
       <div
         style={{
           position: "absolute",
@@ -249,8 +260,6 @@ export const PositioningShort: React.FC<PositioningShortProps> = ({
           opacity: 0.85,
         }}
       />
-
-      {/* Layer tag */}
       <div
         style={{
           position: "absolute",
@@ -280,7 +289,6 @@ export const PositioningShort: React.FC<PositioningShortProps> = ({
 
       <ProgressDots beatIndex={beatIndex} visible={!showEnd} />
 
-      {/* Handle */}
       {!showEnd && (
         <div
           style={{
@@ -302,6 +310,7 @@ export const PositioningShort: React.FC<PositioningShortProps> = ({
         <EndCard
           title={title}
           handle={handle}
+          brandUrl={brandUrl || "github.com/C-Kapsalis"}
           frame={frame - END_CARD_START}
           fps={fps}
         />
