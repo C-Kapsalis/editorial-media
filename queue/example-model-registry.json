@@ -1,0 +1,11 @@
+{
+  "id": "example-model-registry",
+  "title": "Model registry still means three things",
+  "lines": [
+    "Model registry still means three different things.",
+    "Artifact store. Promotion gate. Full lineage.",
+    "Loose names stop helping the buyer choose."
+  ],
+  "description": "Example queue item for the Shorts pipeline. Safe to delete after first successful run.",
+  "mode": "ffmpeg"
+}

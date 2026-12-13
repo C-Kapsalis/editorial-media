@@ -1,0 +1,92 @@
+name: Render Short
+
+on:
+  push:
+    paths:
+      - "queue/**.json"
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      queue_file:
+        description: "Path under queue/ (e.g. example-model-registry.json)"
+        required: false
+        default: ""
+      mode:
+        description: "ffmpeg (free) or openrouter (paid)"
+        required: false
+        default: "ffmpeg"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick queue file
+        id: pick
+        run: |
+          set -euo pipefail
+          if [ -n "${{ github.event.inputs.queue_file }}" ]; then
+            f="queue/${{ github.event.inputs.queue_file }}"
+            f="${f#queue/}"
+            f="queue/$f"
+          else
+            f=$(ls -1t queue/*.json 2>/dev/null | head -n1 || true)
+          fi
+          if [ -z "${f}" ] || [ ! -f "$f" ]; then
+            echo "No queue JSON found"
+            exit 1
+          fi
+          echo "file=$f" >> "$GITHUB_OUTPUT"
+          id=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["id"])' "$f")
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          mode_json=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("mode",""))' "$f")
+          mode="${{ github.event.inputs.mode }}"
+          if [ -z "$mode" ] || [ "$mode" = "null" ]; then mode="$mode_json"; fi
+          if [ -z "$mode" ]; then mode="${{ vars.SHORTS_MODE }}"; fi
+          if [ -z "$mode" ]; then mode="ffmpeg"; fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "Using $f id=$id mode=$mode"
+
+      - name: Install ffmpeg fonts
+        if: steps.pick.outputs.mode == 'ffmpeg'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Render with ffmpeg (free)
+        if: steps.pick.outputs.mode == 'ffmpeg'
+        run: python3 scripts/render_ffmpeg_short.py "${{ steps.pick.outputs.file }}"
+
+      - name: Render with OpenRouter (paid)
+        if: steps.pick.outputs.mode == 'openrouter'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_VIDEO_MODEL: ${{ vars.OPENROUTER_VIDEO_MODEL }}
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "OPENROUTER_API_KEY secret is missing. Add it under Repo Settings → Secrets."
+            exit 1
+          fi
+          python3 scripts/render_openrouter_short.py "${{ steps.pick.outputs.file }}"
+
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ID="${{ steps.pick.outputs.id }}"
+          TAG="short-$ID"
+          test -f short.mp4
+          # Replace release if tag exists
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          git tag -f "$TAG"
+          git push -f origin "$TAG"
+          gh release create "$TAG" short.mp4 \
+            --title "Short: $ID" \
+            --notes "Auto-rendered Short from queue item \`$ID\`. Mode: ${{ steps.pick.outputs.mode }}"
+          echo "Public URL:"
+          echo "https://github.com/${{ github.repository }}/releases/download/$TAG/short.mp4"
