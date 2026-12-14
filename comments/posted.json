@@ -1,4 +1,12 @@
 {
-  "by_video_id": {},
-  "by_title": {}
+  "by_video_id": {
+    "GaVLtmFtKKQ": {
+      "title": "Inference is not the control plane",
+      "queueId": "2026-12-13-inference-vs-control-plane",
+      "commentThreadId": "UgxGV3JnRNGtGz5TafV4AaABAg"
+    }
+  },
+  "by_title": {
+    "Inference is not the control plane": "GaVLtmFtKKQ"
+  }
 }
