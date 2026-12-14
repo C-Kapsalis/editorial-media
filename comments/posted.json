@@ -4,9 +4,15 @@
       "title": "Inference is not the control plane",
       "queueId": "2026-12-13-inference-vs-control-plane",
       "commentThreadId": "UgxGV3JnRNGtGz5TafV4AaABAg"
+    },
+    "bkVABjJuGmo": {
+      "title": "Model registry still means three things",
+      "queueId": "2026-12-13-model-registry-ambiguity",
+      "commentThreadId": "UgyKQRRDA30J3uvEi814AaABAg"
     }
   },
   "by_title": {
-    "Inference is not the control plane": "GaVLtmFtKKQ"
+    "Inference is not the control plane": "GaVLtmFtKKQ",
+    "Model registry still means three things": "bkVABjJuGmo"
   }
 }
