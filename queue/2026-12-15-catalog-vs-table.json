@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-15-catalog-vs-table",
+  "title": "Catalog sits above the table format",
+  "layer": "Data",
+  "lines": [
+    "Apache Polaris is the open catalog.",
+    "Iceberg is the table format underneath.",
+    "Own the metadata contract first."
+  ],
+  "description": "Catalog owns the metadata contract. Iceberg is the table format. Name the layer.\n\nMore: https://github.com/C-Kapsalis\nX: @c_kapsalis_tech",
+  "mode": "remotion"
+}
